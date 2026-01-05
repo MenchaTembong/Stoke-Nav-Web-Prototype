@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STOKE NAV ❤️ - Prehospital Stroke CDSS</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1>STOKE NAV ❤️</h1>
+            <p class="subtitle">Prehospital Stroke CDSS</p>
+            <p class="developer">Developed by MENCHA TEMBONG ❤️</p>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content" id="mainContent">
+            <!-- Step 1: Case Initiation -->
+            <section id="stepInitiate" class="step active">
+                <div class="step-header">
+                    <h2>Case Initiation</h2>
+                    <span class="step-number">Step 1 of 6</span>
+                </div>
+                <div class="step-content">
+                    <p class="instruction">Initiate a new suspected stroke case</p>
+                    <div class="form-group">
+                        <label for="emsUnitId">EMS Unit ID</label>
+                        <input type="text" id="emsUnitId" placeholder="Enter EMS unit identifier" class="input-large">
+                    </div>
+                    <button id="btnInitiate" class="btn-primary btn-large">Initiate Suspected Stroke Case</button>
+                    <div id="initiateStatus" class="status-message"></div>
+                </div>
+            </section>
+
+            <!-- Step 2: FAST Assessment -->
+            <section id="stepAssessment" class="step">
+                <div class="step-header">
+                    <h2>FAST Assessment</h2>
+                    <span class="step-number">Step 2 of 6</span>
+                </div>
+                <div class="step-content">
+                    <p class="instruction">Complete the structured stroke assessment</p>
+                    
+                    <div class="assessment-checklist">
+                        <div class="checklist-item">
+                            <label class="checklist-label">
+                                <span class="checklist-text">Facial Droop</span>
+                                <div class="btn-group">
+                                    <button class="btn-option" data-field="facialDroop" data-value="true">Yes</button>
+                                    <button class="btn-option" data-field="facialDroop" data-value="false">No</button>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="checklist-item">
+                            <label class="checklist-label">
+                                <span class="checklist-text">Arm Weakness</span>
+                                <div class="btn-group">
+                                    <button class="btn-option" data-field="armWeakness" data-value="true">Yes</button>
+                                    <button class="btn-option" data-field="armWeakness" data-value="false">No</button>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="checklist-item">
+                            <label class="checklist-label">
+                                <span class="checklist-text">Speech Difficulty</span>
+                                <div class="btn-group">
+                                    <button class="btn-option" data-field="speechDifficulty" data-value="true">Yes</button>
+                                    <button class="btn-option" data-field="speechDifficulty" data-value="false">No</button>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="checklist-item">
+                            <label class="checklist-label">
+                                <span class="checklist-text">Last Known Well</span>
+                                <input type="datetime-local" id="lastKnownWell" class="input-large">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="optional-section">
+                        <h3>Optional Additional Information</h3>
+                        <div class="checklist-item">
+                            <label class="checklist-label">
+                                <span class="checklist-text">Known Atrial Fibrillation</span>
+                                <div class="btn-group">
+                                    <button class="btn-option" data-field="knownAtrialFibrillation" data-value="true">Yes</button>
+                                    <button class="btn-option" data-field="knownAtrialFibrillation" data-value="false">No</button>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="checklist-item">
+                            <label class="checklist-label">
+                                <span class="checklist-text">Anticoagulant Use</span>
+                                <div class="btn-group">
+                                    <button class="btn-option" data-field="anticoagulantUse" data-value="true">Yes</button>
+                                    <button class="btn-option" data-field="anticoagulantUse" data-value="false">No</button>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="checklist-item">
+                            <label class="checklist-label">
+                                <span class="checklist-text">Severe Neurological Deficit</span>
+                                <div class="btn-group">
+                                    <button class="btn-option" data-field="severeNeurologicalDeficit" data-value="true">Yes</button>
+                                    <button class="btn-option" data-field="severeNeurologicalDeficit" data-value="false">No</button>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="approximateAge">Approximate Age</label>
+                        <input type="number" id="approximateAge" placeholder="Age" class="input-large" min="0" max="150">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sex">Sex</label>
+                        <select id="sex" class="input-large">
+                            <option value="">Select...</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                            <option value="unknown">Unknown</option>
+                        </select>
+                    </div>
+
+                    <button id="btnSubmitAssessment" class="btn-primary btn-large" disabled>Submit Assessment</button>
+                    <div id="assessmentStatus" class="status-message"></div>
+                </div>
+            </section>
+
+            <!-- Step 3: Assessment Results -->
+            <section id="stepResults" class="step">
+                <div class="step-header">
+                    <h2>Assessment Results</h2>
+                    <span class="step-number">Step 3 of 6</span>
+                </div>
+                <div class="step-content">
+                    <div id="assessmentResults" class="results-container"></div>
+                    <button id="btnContinueToDestination" class="btn-primary btn-large">Continue to Destination Selection</button>
+                </div>
+            </section>
+
+            <!-- Step 4: Routing to Stroke Center -->
+            <section id="stepDestination" class="step">
+                <div class="step-header">
+                    <h2>Route to Stroke Center</h2>
+                    <span class="step-number">Step 4 of 6</span>
+                </div>
+                <div class="step-content">
+                    <div id="routingInfo" class="routing-container"></div>
+                    <div id="routingCriteria" class="criteria-container"></div>
+                    <div id="destinationResults" class="results-container"></div>
+                    <div class="navigation-actions">
+                        <button id="btnOpenNavigation" class="btn-navigation btn-large">Open in Maps</button>
+                        <button id="btnCallHospital" class="btn-navigation btn-large">Call Hospital</button>
+                    </div>
+                    <button id="btnConfirmDestination" class="btn-primary btn-large" disabled>Confirm & Continue</button>
+                    <div id="destinationStatus" class="status-message"></div>
+                </div>
+            </section>
+
+            <!-- Step 5: Pre-Arrival Notification -->
+            <section id="stepNotification" class="step">
+                <div class="step-header">
+                    <h2>Pre-Arrival Notification</h2>
+                    <span class="step-number">Step 5 of 6</span>
+                </div>
+                <div class="step-content">
+                    <div id="notificationResults" class="results-container"></div>
+                    <button id="btnContinueToFHIR" class="btn-primary btn-large">Continue to EHR Integration</button>
+                </div>
+            </section>
+
+            <!-- Step 6: FHIR Integration -->
+            <section id="stepFHIR" class="step">
+                <div class="step-header">
+                    <h2>EHR Integration (FHIR)</h2>
+                    <span class="step-number">Step 6 of 6</span>
+                </div>
+                <div class="step-content">
+                    <p class="instruction">FHIR bundle generated for EHR transmission</p>
+                    <div id="fhirResults" class="results-container"></div>
+                    <button id="btnComplete" class="btn-primary btn-large">Complete Case</button>
+                    <div id="fhirStatus" class="status-message"></div>
+                </div>
+            </section>
+
+            <!-- Case Complete -->
+            <section id="stepComplete" class="step">
+                <div class="step-header">
+                    <h2>Case Complete</h2>
+                </div>
+                <div class="step-content">
+                    <div class="success-message">
+                        <h3>✓ Case Successfully Completed ❤️</h3>
+                        <p>All data has been transmitted to the receiving hospital. ❤️</p>
+                        <p>Prehospital assessment data is available in the EHR. ❤️</p>
+                    </div>
+                    <button id="btnNewCase" class="btn-primary btn-large">Start New Case ❤️</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Progress Indicator -->
+        <div class="progress-indicator">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Developed with ❤️ by <strong>MENCHA TEMBONG</strong></p>
+            <p class="footer-subtitle">STOKE NAV ❤️ - Prehospital Stroke CDSS</p>
+        </footer>
+    </div>
+
+    <script src="strokeLogic.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,51 @@
+[
+  {
+    "id": "CSC-001",
+    "name": "Metro General Hospital",
+    "capabilityLevel": "Comprehensive",
+    "latitude": 40.7128,
+    "longitude": -74.0060,
+    "address": "123 Medical Center Drive, Metro City",
+    "phone": "555-0100",
+    "available": true,
+    "thrombectomyCapable": true,
+    "neurosurgeryAvailable": true
+  },
+  {
+    "id": "PSC-001",
+    "name": "Community Regional Hospital",
+    "capabilityLevel": "Primary",
+    "latitude": 40.7580,
+    "longitude": -73.9855,
+    "address": "456 Health Parkway, Community Town",
+    "phone": "555-0200",
+    "available": true,
+    "thrombectomyCapable": false,
+    "neurosurgeryAvailable": false
+  },
+  {
+    "id": "CSC-002",
+    "name": "University Medical Center",
+    "capabilityLevel": "Comprehensive",
+    "latitude": 40.7505,
+    "longitude": -73.9934,
+    "address": "789 Academic Avenue, University District",
+    "phone": "555-0300",
+    "available": true,
+    "thrombectomyCapable": true,
+    "neurosurgeryAvailable": true
+  },
+  {
+    "id": "PSC-002",
+    "name": "Riverside Hospital",
+    "capabilityLevel": "Primary",
+    "latitude": 40.7282,
+    "longitude": -73.9942,
+    "address": "321 Riverside Drive, Riverside",
+    "phone": "555-0400",
+    "available": true,
+    "thrombectomyCapable": false,
+    "neurosurgeryAvailable": false
+  }
+]
+

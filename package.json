@@ -1,0 +1,31 @@
+{
+  "name": "stoke-nav",
+  "version": "1.0.0",
+  "description": "STOKE NAV ❤️ - Prehospital Stroke Clinical Decision Support System - Developed by MENCHA TEMBONG ❤️",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "nodemon server/index.js",
+    "build": "cd client && npm run build"
+  },
+  "keywords": [
+    "stroke",
+    "cdss",
+    "prehospital",
+    "fhir",
+    "ems"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "body-parser": "^1.20.2",
+    "fhir-kit-client": "^2.3.0",
+    "geolib": "^3.3.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}
+
